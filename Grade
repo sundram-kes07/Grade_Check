@@ -1,0 +1,81 @@
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.*;
+
+
+class Grade{
+
+    String grade;
+    
+    void grade_check(int num){
+        switch(num/10){
+            case 10:
+                grade = "A+";
+                break;
+            case 9:
+                grade = "A";
+                break;
+            case 8:
+                grade ="B+";
+                break;
+            case 7:
+                grade = "B";
+                break;
+            case 6: 
+                grade = "C";
+                break;
+            case 5:
+                grade = "D";
+                break;
+            case 4:
+                grade = "E";
+                break;
+            case 3:
+                if (num >=33){
+                    grade = "E";
+                }
+                else{
+                    grade = "F";
+                }
+                break;
+            default:
+                grade ="F";
+        }
+        System.out.println(grade);
+        
+    }
+}
+
+
+class Main {
+    public static void main(String[] args) {
+      int num;
+      Scanner sc = new Scanner(System.in);
+        
+        System.out.print("Enter number of time check: ");
+        int a = sc.nextInt();
+
+        Grade marks = new Grade();
+
+        while(a>0){
+          
+             
+             System.out.print("Enter Marks between 1 to 100: ");
+              num = sc.nextInt();
+          if (num < 1 || num >100 ){
+                System.out.println("Invalid Marks!");
+            }
+            else{
+                marks.grade_check(num);
+                
+            }
+            a -=1;
+        }
+        
+        sc.close();
+        
+    }
+}
+
+
+    
